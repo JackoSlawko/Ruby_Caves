@@ -23,7 +23,7 @@ while True:
                 player_statistics.planks += 1
                 player_statistics.energy -= 5
 
-            print("Zbudowałeś deskę!")
+                print("Zbudowałeś deskę!")
         else:
             print("Nie masz dość drewna (potrzebujesz 2)!")
 
@@ -38,6 +38,15 @@ while True:
     elif action == "koniec":
         print("Zamykanie gry...")
         break
+
+    elif action == "odpocznij":
+        player_statistics.energy += 45
+
+        if player_statistics.energy >= 100:
+            player_statistics.energy = (player_statistics.max_energy)
+
+
+
 
     else:
         print("Nieznana komenda!")
