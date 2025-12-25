@@ -1,35 +1,37 @@
-wood = 0
-planks = 0
-stone = 0
-energy = 100
+import player_statistics
 
 print("Witaj w Ruby Caves, odkrywco!")
 
 while True:
-    print(f"\nMasz {wood} drewna, {planks} desek i {stone} kamienia. Energia: {energy}")
+    print(f"\nMasz {player_statistics.wood} drewna, {player_statistics.planks} desek i {player_statistics.stone} kamienia. Energia: {player_statistics.energy}")
     action = input("Co robisz? (rabie / buduje / kopie / koniec): ")
 
     if action == "rabie":
-        if energy >= 5:
-            wood += 10
-            energy -= 5
-            print(f"Rąbiesz drewno... Pozostała energia: {energy}")
+        if player_statistics.energy >= 5:
+            player_statistics.wood += 10
+            player_statistics.energy -= 5
+            print(f"Rąbiesz drewno... Pozostała energia: {player_statistics.energy}")
         else:
             print("Masz za mało energii na rąbanie!")
 
     elif action == "buduje":
-        if wood >= 2:
-            wood -= 2
-            planks += 1
+
+        if player_statistics.energy >= 5:
+
+            if player_statistics.wood >= 2:
+                player_statistics.wood -= 2
+                player_statistics.planks += 1
+                player_statistics.energy -= 5
+
             print("Zbudowałeś deskę!")
         else:
             print("Nie masz dość drewna (potrzebujesz 2)!")
 
     elif action == "kopie":
-        if energy >= 10:
-            stone += 5
-            energy -= 10
-            print(f"Kopiesz kamień... Pozostała energia: {energy}")
+        if player_statistics.energy >= 10:
+            player_statistics.stone += 5
+            player_statistics.energy -= 10
+            print(f"Kopiesz kamień... Pozostała energia: {player_statistics.energy}")
         else:
             print("Za mało energii na kopanie!")
 
