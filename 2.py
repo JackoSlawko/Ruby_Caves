@@ -4,7 +4,7 @@ print("Witaj w Ruby Caves, odkrywco!")
 
 while True:
     print(f"\nMasz {player_statistics.wood} drewna, {player_statistics.planks} desek i {player_statistics.stone} kamienia. Energia: {player_statistics.energy}")
-    action = input("Co robisz? (rabie / buduje / kopie / koniec): ")
+    action = input("Co robisz? (rabie / buduje / kopie / koniec / odpocznij): ")
 
     if action == "rabie":
         if player_statistics.energy >= 5:
